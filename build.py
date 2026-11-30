@@ -198,9 +198,9 @@ EXTRA_PAGES = [
     ("/nosotros/", "nosotros.html", "Nosotros | MDL, agencia de marketing digital",
      "MDL es una agencia de marketing digital argentina con más de 10 años, fundada por Matías de la Llera. Qué hacemos, cómo trabajamos y resultados reales.",
      "Nosotros", "AboutPage"),
-    ("/agencia-de-marketing-digital-zona-norte/", "zona-norte.html", "Agencia de marketing digital en Zona Norte | MDL",
-     "Agencia de marketing digital para empresas de Campana, Zárate, Escobar y Pilar: Meta Ads, Google Ads, redes y web. Casos reales de la zona.",
-     "Zona Norte", "WebPage"),
+    ("/agencia-de-marketing-digital-zona-norte/", "zona-norte.html", "Agencia de marketing en Campana y Zona Norte | MDL",
+     "MDL es una agencia de marketing digital de Campana con más de 10 años y 45 reseñas en Google: Meta Ads, Google Ads, redes, web y ChatGPT para empresas de Campana, Zárate, Escobar y Pilar.",
+     "Agencia en Campana", "WebPage"),
 ]
 
 
@@ -210,6 +210,7 @@ def build_extra():
         node = {"@type": typ, "@id": f"{SITE}{path}#page", "name": title, "url": f"{SITE}{path}", "inLanguage": "es-AR", "about": ORG}
         if path.startswith("/agencia-de-marketing-digital-zona-norte"):
             node["about"] = {"@type": "ProfessionalService", "@id": f"{SITE}/#org", "name": "MDL Marketing Digital",
+                             "url": f"{SITE}/", "logo": f"{SITE}/img/icon-512.png", "hasMap": "https://www.google.com/maps?cid=14337484943622052509",
                              "areaServed": [{"@type": "City", "name": c} for c in ("Campana", "Zárate", "Escobar", "Pilar")]}
         write(path, page(title, desc, path, body, {"@context": "https://schema.org", "@graph": [node, crumbs(("Inicio", "/"), (label, path))]}))
 
@@ -225,6 +226,8 @@ def build_meta(posts):
     write("/llms.txt", f"""# MDL Marketing Digital
 
 > Agencia de marketing digital de Argentina con más de 10 años de trayectoria, fundada por Matías de la Llera. Hace campañas en Meta, Google, YouTube y ChatGPT (partner oficial de OpenAI), gestión de redes, diseño web, SEO, GEO y agentes de IA para pymes e industrias. Clientes en toda Argentina.
+
+Base: Campana, provincia de Buenos Aires. Trabaja con empresas de Campana, Zárate, Escobar, Pilar y toda la Zona Norte, y con marcas de todo el país. Reseñas en Google (4,7 de 5, 45 reseñas, la agencia con más reseñas de Campana): https://www.google.com/maps?cid=14337484943622052509 · Página local: https://somosmdl.com/agencia-de-marketing-digital-zona-norte/
 
 Contacto: WhatsApp +54 9 3489 56-5444 · hola@somosmdl.com · Instagram @mdlagencia
 
